@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(120deg, #f6d365, #fda085);
+    }
+    .container {
+      text-align: center;
+    }
+    #board {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      grid-gap: 5px;
+      margin: 20px auto;
+    }
+    .cell {
+      width: 100px;
+      height: 100px;
+      font-size: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .cell:hover {
+      background: #eee;
+    }
+    #turn, #result {
+      margin: 15px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 18px;
+      background: #ff7f50;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff5722;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/js-confetti@latest/dist/js-confetti.browser.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Tic Tac Toe</h1>
+    <div id="turn">O's turn</div>
+    <div id="board">
+      <div class="cell" id="cell1" onclick="playerClick(1)"></div>
+      <div class="cell" id="cell2" onclick="playerClick(2)"></div>
+      <div class="cell" id="cell3" onclick="playerClick(3)"></div>
+      <div class="cell" id="cell4" onclick="playerClick(4)"></div>
+      <div class="cell" id="cell5" onclick="playerClick(5)"></div>
+      <div class="cell" id="cell6" onclick="playerClick(6)"></div>
+      <div class="cell" id="cell7" onclick="playerClick(7)"></div>
+      <div class="cell" id="cell8" onclick="playerClick(8)"></div>
+      <div class="cell" id="cell9" onclick="playerClick(9)"></div>
+    </div>
+    <div id="result"></div>
+    <button onclick="restart()">Restart</button>
+  </div>
+
+  <script>
+    let player = "O"
+    let gameActive = true
+    let count = 0
+    const jsConfetti = new JSConfetti()
+
+    function playerClick(cellid) {
+      if (!gameActive) {
+        alert("Please restart the game")
+        return
+      }
+
+      let cell = document.getElementById("cell" + cellid)
+      if (cell.innerHTML !== "") {
+        alert("Double click is not allowed")
+        return
+      }
+
+      // Place symbol
+      cell.innerHTML = player
+      count++
+
+      // Check winner
+      if (checkWinner()) {
+        document.getElementById('result').innerHTML = player + " is the winner 🎉"
+        jsConfetti.addConfetti()
+        gameActive = false
+        return
+      }
+
+      // Check draw
+      if (count === 9) {
+        document.getElementById('result').innerHTML = "Game Drawn 🤝"
+        gameActive = false
+        return
+      }
+
+      // Switch turn
+      player = (player === "O") ? "X" : "O"
+      document.getElementById('turn').innerHTML = player + "'s turn"
+    }
+
+    function checkWinner() {
+      let c = []
+      for (let i = 1; i <= 9; i++) {
+        c[i] = document.getElementById("cell" + i).innerHTML
+      }
+
+      const winPatterns = [
+        [1,2,3],[4,5,6],[7,8,9], // rows
+        [1,4,7],[2,5,8],[3,6,9], // cols
+        [1,5,9],[3,5,7]          // diagonals
+      ]
+
+      return winPatterns.some(pattern =>
+        c[pattern[0]] === player &&
+        c[pattern[1]] === player &&
+        c[pattern[2]] === player
+      )
+    }
+
+    function restart() {
+      for (let i = 1; i <= 9; i++) {
+        document.getElementById("cell" + i).innerHTML = ""
+      }
+      player = "O"
+      gameActive = true
+      count = 0
+      document.getElementById('turn').innerHTML = "O's turn"
+      document.getElementById('result').innerHTML = ""
+    }
+  </script>
+
+</body>
+</html>
